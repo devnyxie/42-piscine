@@ -1,11 +1,22 @@
-#include <stdio.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_is_prime.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tafanasi <tafanasi@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/10/21 13:18:31 by tafanasi          #+#    #+#             */
+/*   Updated: 2024/10/21 13:18:44 by tafanasi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+// modificated sqrt_helper, which works also with non-perfect squares
 int	sqrt_helper(int nb, int guess)
 {
 	if (guess * guess == nb)
 		return (guess);
 	if (guess * guess > nb)
-		return (0);
+		return (guess - 1);
 	return (sqrt_helper(nb, guess + 1));
 }
 
@@ -38,11 +49,3 @@ int	ft_is_prime(int nb)
 	}
 	return (1);
 }
-
-// int	main(void)
-// {
-// 	printf("49: %i", ft_is_prime(49));
-// 	printf("589: %i", ft_is_prime(589));
-
-// 	return (0);
-// }
